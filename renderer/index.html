@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Gastos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topo">
+  <div>
+    <h1>Controle de Gastos</h1>
+    <p class="subtitulo">Suas entradas e saídas, mês a mês</p>
+  </div>
+  <div class="mes-nav">
+    <button id="mesAnterior" title="Mês anterior" aria-label="Mês anterior">&#8249;</button>
+    <span id="mesAtual"></span>
+    <button id="mesProximo" title="Próximo mês" aria-label="Próximo mês">&#8250;</button>
+  </div>
+</header>
+
+<main>
+  <section class="cards-resumo">
+    <div class="card entrada">
+      <span class="rotulo">Entradas</span>
+      <strong id="totalEntradas">R$ 0,00</strong>
+    </div>
+    <div class="card saida">
+      <span class="rotulo">Saídas</span>
+      <strong id="totalSaidas">R$ 0,00</strong>
+    </div>
+    <div class="card saldo">
+      <span class="rotulo">Saldo do mês</span>
+      <strong id="saldoMes">R$ 0,00</strong>
+    </div>
+  </section>
+
+  <section class="painel">
+    <h2>Novo lançamento</h2>
+    <form id="formLancamento">
+      <div class="linha">
+        <label>Tipo
+          <select id="tipo">
+            <option value="entrada">Entrada</option>
+            <option value="saida" selected>Saída</option>
+          </select>
+        </label>
+        <label class="cresce">Descrição
+          <input id="descricao" type="text" placeholder="Ex.: Venda no OLX, Pizzaria..." required maxlength="120">
+        </label>
+      </div>
+      <div class="linha">
+        <label>Valor (R$)
+          <input id="valor" type="text" inputmode="decimal" placeholder="0,00" required>
+        </label>
+        <label>Categoria
+          <select id="categoria"></select>
+        </label>
+        <label>Data
+          <input id="data" type="date" required>
+        </label>
+      </div>
+      <div class="acoes-form">
+        <button type="submit" class="btn primario" id="btnSalvar">Lançar</button>
+        <button type="button" class="btn" id="btnCancelarEdicao" hidden>Cancelar edição</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="painel">
+    <h2>Lançamentos do mês</h2>
+    <p class="vazio" id="semLancamentos" hidden>Nenhum lançamento neste mês. Use o formulário acima para lançar.</p>
+    <ul id="listaLancamentos" class="lista"></ul>
+  </section>
+
+  <section class="painel">
+    <h2>Comprovantes e regras mensais</h2>
+    <p class="descricao-secao">Regras que você lança todo mês com um toque. O valor é informado na hora do lançamento.</p>
+    <div class="regra" id="regraLuanna">
+      <div>
+        <strong>Pix — Luanna Arantes Nilo</strong>
+        <p>Todo mês, no dia 30, em <em>Impostos, Pensão e Contribuições</em>.</p>
+        <p class="status-regra" id="statusLuanna"></p>
+      </div>
+      <button class="btn primario" id="btnLancarLuanna">Lançar</button>
+    </div>
+  </section>
+
+  <section class="painel graficos">
+    <h2>Gráficos do mês</h2>
+    <div class="alternador">
+      <button id="btnGraficoEntradas" class="btn pequeno">Entradas</button>
+      <button id="btnGraficoSaidas" class="btn pequeno ativo">Saídas</button>
+    </div>
+    <div class="grafico-bloco">
+      <h3 id="tituloPizza">Saídas por categoria</h3>
+      <canvas id="graficoPizza" width="520" height="300"></canvas>
+      <div id="legendaPizza" class="legenda"></div>
+    </div>
+    <div class="grafico-bloco">
+      <h3>Entradas x saídas — últimos 6 meses</h3>
+      <canvas id="graficoBarras" width="520" height="300"></canvas>
+    </div>
+    <footer class="marca">AZAEL JR</footer>
+  </section>
+</main>
+
+<script src="renderer.js"></script>
+</body>
+</html>
